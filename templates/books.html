@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Kitoblar - KitobDo'koni{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <h2 class="fw-bold mb-4" style="color: var(--primary);">📚 Barcha Kitoblar</h2>
+    
+    <!-- Category Filter -->
+    <div class="mb-4">
+        {% for cat in categories %}
+        <a href="{{ url_for('books_page', category=cat) }}" 
+           class="btn me-2 mb-2 {% if active == cat %}btn-primary{% else %}btn-outline-secondary{% endif %}">
+            {{ cat }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="row g-4">
+        {% for book in books %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <div style="font-size: 4rem;">{{ book.img }}</div>
+                    <span class="badge-category mt-2 d-inline-block">{{ book.category }}</span>
+                    <h5 class="card-title mt-3 fw-bold">{{ book.title }}</h5>
+                    <p class="text-muted small mb-1">✍️ {{ book.author }}</p>
+                    <p class="fw-bold my-2" style="color: var(--primary); font-size: 1.15rem;">{{ "{:,}".format(book.price) }} so'm</p>
+                    <button class="btn btn-primary btn-sm w-100 mb-2">🛒 Savatga Qo'shish</button>
+                    <button class="btn btn-outline-secondary btn-sm w-100">❤️ Sevimlilar</button>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <div style="font-size: 4rem;">😔</div>
+            <h4>Bu kategoriyada kitob topilmadi</h4>
+            <a href="{{ url_for('books_page') }}" class="btn btn-primary mt-3">Barchasini Ko'rish</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

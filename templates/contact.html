@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Aloqa - KitobDo'koni{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <div class="row g-5">
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-4" style="color: var(--primary);">📬 Biz Bilan Bog'laning</h2>
+            <div class="card p-4 mb-3">
+                <div class="d-flex align-items-center">
+                    <div style="font-size: 2rem; width: 50px;">📍</div>
+                    <div>
+                        <strong>Manzil</strong>
+                        <p class="mb-0 text-muted">Toshkent sh., Chilonzor tumani, 14-kvartal</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4 mb-3">
+                <div class="d-flex align-items-center">
+                    <div style="font-size: 2rem; width: 50px;">📞</div>
+                    <div>
+                        <strong>Telefon</strong>
+                        <p class="mb-0 text-muted">+998 71 234-56-78</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4 mb-3">
+                <div class="d-flex align-items-center">
+                    <div style="font-size: 2rem; width: 50px;">✉️</div>
+                    <div>
+                        <strong>Email</strong>
+                        <p class="mb-0 text-muted">info@kitobdokoni.uz</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4">
+                <div class="d-flex align-items-center">
+                    <div style="font-size: 2rem; width: 50px;">🕐</div>
+                    <div>
+                        <strong>Ish Vaqti</strong>
+                        <p class="mb-0 text-muted">Du-Sha: 9:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h4 class="fw-bold mb-4" style="color: var(--primary);">Xabar Yuborish</h4>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ismingiz</label>
+                        <input type="text" name="name" class="form-control" placeholder="Ismingizni kiriting" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="email@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Mavzu</label>
+                        <select name="subject" class="form-select">
+                            <option>Buyurtma haqida</option>
+                            <option>Kitob so'rovi</option>
+                            <option>Texnik muammo</option>
+                            <option>Boshqa</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Xabar</label>
+                        <textarea name="message" class="form-control" rows="4" placeholder="Xabaringizni yozing..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">📤 Yuborish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Biz Haqimizda - KitobDo'koni{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <!-- Hero -->
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h1 class="fw-bold mb-3" style="color: var(--primary);">Biz Haqimizda</h1>
+            <p class="lead text-muted">KitobDo'koni — 2018-yildan beri O'zbekistondagi eng ishonchli onlayn kitob savdo platformasi.</p>
+            <p class="text-muted">Bizning maqsadimiz — har bir o'quvchiga yaxshi kitobni qulay va arzon narxda yetkazib berish. Biz o'zbek adabiyotini rivojlantirish va kitobxonlik madaniyatini keng tarqatish uchun ishlayapmiz.</p>
+        </div>
+        <div class="col-md-6 text-center">
+            <div style="font-size: 8rem;">📚</div>
+        </div>
+    </div>
+
+    <!-- Team -->
+    <h2 class="fw-bold mb-4 text-center" style="color: var(--primary);">Bizning Jamoa</h2>
+    <div class="row g-4 mb-5">
+        {% for member in [
+            ("👨‍💼", "Alisher Karimov", "Direktor", "10+ yillik tajriba"),
+            ("👩‍💻", "Malika Yusupova", "Bosh Dasturchi", "Full-stack developer"),
+            ("👨‍📚", "Bobur Rahimov", "Kitob Eksperti", "Adabiyotshunos"),
+            ("👩‍🎨", "Nilufar Hasanova", "Dizayner", "UI/UX mutaxassis"),
+        ] %}
+        <div class="col-md-3">
+            <div class="card text-center p-4">
+                <div style="font-size: 4rem;">{{ member[0] }}</div>
+                <h5 class="fw-bold mt-3">{{ member[1] }}</h5>
+                <p class="text-primary mb-1"><strong>{{ member[2] }}</strong></p>
+                <p class="text-muted small">{{ member[3] }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Mission -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card p-4" style="border-left: 4px solid var(--primary);">
+                <h5 class="fw-bold">🎯 Missiyamiz</h5>
+                <p class="text-muted mb-0">Har bir o'zbek oilasiga sifatli kitoblarni yetkazib berish va o'qish madaniyatini rivojlantirish.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4" style="border-left: 4px solid var(--accent);">
+                <h5 class="fw-bold">👁️ Viziyamiz</h5>
+                <p class="text-muted mb-0">O'rta Osiyodagi eng yirik raqamli kitob platformasi bo'lish va milliy adabiyotni dunyoga tanittirish.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4" style="border-left: 4px solid var(--primary);">
+                <h5 class="fw-bold">💎 Qadriyatlar</h5>
+                <p class="text-muted mb-0">Sifat, ishonch, xilma-xillik va mijozlarga e'tibor — bizning asosiy qadriyatlarimiz.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
